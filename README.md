@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/App_Store-coming_soon-0D96F6?logo=apple&logoColor=white" alt="App Store: coming soon">
+  <a href="https://testflight.apple.com/join/hTJpQxHR"><img src="https://img.shields.io/badge/TestFlight-Join_the_beta-0D96F6?logo=apple&logoColor=white" alt="Join the TestFlight beta"></a>
+  <img src="https://img.shields.io/badge/App_Store-coming_soon-555?logo=apple&logoColor=white" alt="App Store: coming soon">
   <img src="https://img.shields.io/badge/iOS_%7C_iPadOS-17%2B-black?logo=apple" alt="iOS and iPadOS 17 or later">
   <img src="https://img.shields.io/badge/USB--C_%7C_Wi--Fi-PTP-2ea44f" alt="USB-C and Wi-Fi">
 </p>
@@ -22,6 +23,7 @@
   <a href="#features">Features</a> ·
   <a href="#supported-cameras">Cameras</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#join-the-beta">Beta</a> ·
   <a href="#reporting-a-bug">Report a bug</a> ·
   <a href="https://julienl-it.github.io/control-z/">Website</a> ·
   <a href="#français">Français</a>
@@ -100,6 +102,10 @@ Nothing goes through a server: the phone and the camera talk to each other direc
 
 No account, no analytics, no advertising, no data collection. The full privacy policy is on the [website](https://julienl-it.github.io/control-z/#privacy-en).
 
+## Join the beta
+
+Control Z is in public beta on TestFlight. Testers with as many different bodies as possible are very welcome: **[join the beta](https://testflight.apple.com/join/hTJpQxHR)** (install TestFlight first). Then report what works and what doesn't with your camera model and firmware version.
+
 ## Reporting a bug
 
 Bug reports are very welcome: the app is tested on a limited number of bodies, and your camera may behave differently.
@@ -138,6 +144,10 @@ Z9, Z8, Z6III, Z7II, Z6II, Z7, Z6, Z5II, Z5IIC, Z5, Zf, Z50II, Z50, Z30, Zfc, ZR
 ### Fonctionnement
 
 L'app utilise le protocole standard de pilotage à distance des appareils (PTP en USB, PTP/IP en Wi-Fi). Elle lit la liste des réglages que propose le boîtier, reçoit la visée en direct avec les informations de mise au point, de niveau et de timecode, et envoie chaque modification au boîtier. Rien ne passe par un serveur : le téléphone et l'appareil communiquent directement.
+
+### Rejoindre la bêta
+
+Control Z est en bêta publique sur TestFlight. Les testeurs avec des boîtiers variés sont les bienvenus : **[rejoindre la bêta](https://testflight.apple.com/join/hTJpQxHR)** (installez d'abord TestFlight), puis signalez ce qui marche ou non, avec le modèle du boîtier et sa version de firmware.
 
 ### Signaler un bug
 
