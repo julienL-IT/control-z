@@ -1,0 +1,107 @@
+name: Bug report / Signaler un bug
+description: Something doesn't work as expected / Quelque chose ne fonctionne pas
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Never paste Wi-Fi passwords or personal information here.
+        Merci pour le signalement ! Ne collez jamais de mot de passe Wi-Fi ni d'information personnelle ici.
+  - type: dropdown
+    id: camera
+    attributes:
+      label: Camera / Appareil
+      options:
+        - Z9
+        - Z8
+        - Z6III
+        - Z7II
+        - Z6II
+        - Z7
+        - Z6
+        - Z5II
+        - Z5IIC
+        - Z5
+        - Zf
+        - Z50II
+        - Z50
+        - Z30
+        - Zfc
+        - ZR
+        - Other / Autre
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Camera firmware / Firmware de l'appareil
+      placeholder: "C 2.00"
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection / Connexion
+      options:
+        - USB-C (remote control / pilotage PTP)
+        - USB-C (HD video / vidéo HD UVC/UAC)
+        - Wi-Fi, home network / réseau de la maison
+        - Wi-Fi, camera's own network / Wi-Fi de l'appareil
+        - Wi-Fi, manual IP / adresse IP manuelle
+        - Not related to the connection / Sans rapport avec la connexion
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Partie de l'app
+      options:
+        - Connection, pairing / Connexion, appairage
+        - Live view, HUD, timecode / Visée, bandeau, timecode
+        - Settings / Réglages
+        - Recording, focus, zoom / Enregistrement, mise au point, zoom
+        - Assists, LUT, scopes / Assistants, LUT, scopes
+        - Framing guides / Cadrage
+        - Media, clip playback, export / Médias, lecture, export
+        - Other / Autre
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Que s'est-il passé ?
+      description: Include the exact error message if one is shown. / Recopiez le message d'erreur s'il y en a un.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Étapes pour reproduire
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Qu'attendiez-vous ?
+  - type: input
+    id: app_version
+    attributes:
+      label: App version and build / Version et build de l'app
+      placeholder: "1.0 (11)"
+    validations:
+      required: true
+  - type: input
+    id: ios_version
+    attributes:
+      label: iOS version and device / Version d'iOS et appareil
+      placeholder: "iOS 26.1, iPhone 16 Pro"
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or screen recording / Captures ou enregistrement d'écran
+      description: Drag files here. / Glissez les fichiers ici.

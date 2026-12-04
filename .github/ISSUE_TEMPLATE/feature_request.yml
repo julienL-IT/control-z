@@ -1,0 +1,19 @@
+name: Feature request / Suggestion
+description: An idea to improve Control Z / Une idée pour améliorer Control Z
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / Votre idée
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: When would you use it? / Dans quel cas l'utiliseriez-vous ?
+  - type: input
+    id: camera
+    attributes:
+      label: Camera / Appareil
+      placeholder: "Z6III"
