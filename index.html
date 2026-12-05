@@ -141,7 +141,7 @@
       <div class="top">
         <div class="app"><picture><source srcset="icon-dark.png" media="(prefers-color-scheme: dark)"><img src="icon.png" alt="Icône de Control Z"></picture><span class="badge">iPhone · iPad · App Store</span></div>
         <h1>Votre hybride Z, <em>piloté depuis l'iPhone.</em></h1>
-        <p class="tag">Retour image en direct, enregistrement à distance et tous les réglages de votre appareil, en USB-C ou en Wi-Fi.</p>
+        <p class="tag">Retour image en direct, enregistrement à distance et tous les réglages de votre appareil, en USB-C ou en Wi-Fi. Sur iPad : direct RTMP, RTMPS ou SRT, avec isolation de la voix.</p>
         <div class="ctas">
           <a class="btn" href="https://testflight.apple.com/join/hTJpQxHR">Tester la bêta (TestFlight)</a>
           <a class="btn ghost" href="#assistance">Assistance</a>
@@ -164,6 +164,9 @@
         <div class="tile"><span class="k">Focus</span><h3>Mise au point au doigt</h3><p>Touchez l'image pour placer la zone AF, choisissez AF-S, AF-C, AF-F ou MF, pilotez la mise au point motorisée.</p></div>
         <div class="tile"><span class="k">Zoom</span><h3>Zoom motorisé</h3><p>Avec un objectif à zoom motorisé : maintenez W ou T et réglez la vitesse.</p></div>
         <div class="tile"><span class="k">USB-C · Wi-Fi</span><h3>Deux façons de se connecter</h3><p>Câble USB-C direct, ou Wi-Fi avec détection automatique de l'appareil et appairage par code.</p></div>
+        <div class="tile"><span class="k">Assistants</span><h3>Exposition et cadrage</h3><p>LUT (N-Log, HLG, R3D ou vos .cube), fausses couleurs, zébras, focus peaking, scopes, formats de cadrage superposés, niveau, désanamorphose.</p></div>
+        <div class="tile"><span class="k">Direct · iPad</span><h3>Diffusion en direct</h3><p>Appareil en mode vidéo USB : l'iPad diffuse seul en RTMP, RTMPS ou SRT vers YouTube, Twitch ou votre serveur. Basse latence, LUT, logo, bandeau, reconnexion et copie de secours.</p></div>
+        <div class="tile"><span class="k">Audio</span><h3>Son broadcast</h3><p>Isolation de la voix dosable, coupe-bas, de-esser, compresseur, volume automatique à −14 LUFS et limiteur. Pour le direct, l'écoute au casque et l'export des clips.</p></div>
       </div>
       <div class="shots" aria-label="Captures d'écran">
         <figure><div class="device"><img src="img/shot-1.jpg" alt="Live view et bandeau d'informations" loading="lazy"></div><figcaption>Live view et bandeau d'informations</figcaption></figure>
@@ -221,7 +224,7 @@
         </details>
         <details>
           <summary>Pourquoi le retour image n'est-il pas en Full HD ?</summary>
-          <div>Le protocole de contrôle des boîtiers Z fournit un retour image en JPEG jusqu'à 1024 × 768 pixels. C'est la définition maximale disponible par USB et Wi-Fi ; l'enregistrement sur la carte n'est évidemment pas concerné.</div>
+          <div>Le protocole de contrôle des boîtiers Z fournit un retour image en JPEG jusqu'à 1024 × 768 pixels. C'est la définition maximale disponible en pilotage par USB et Wi-Fi ; l'enregistrement sur la carte n'est évidemment pas concerné. Sur iPad, réglez l'appareil en mode vidéo USB (UVC/UAC) et choisissez « Vidéo HD » dans l'app : l'image et le son arrivent en pleine définition (le pilotage des réglages n'est alors pas disponible).</div>
         </details>
         <details>
           <summary>L'enregistrement ne démarre pas</summary>
@@ -232,13 +235,33 @@
           <div>Control Z n'affiche que les réglages de l'appareil connecté, et seulement ceux que l'appareil accepte dans son état actuel (mode photo ou vidéo, mode d'exposition, objectif monté…). Changer de mode sur l'appareil peut faire apparaître d'autres réglages.</div>
         </details>
         <details>
+          <summary>Comment passer en direct ?</summary>
+          <div>
+            <ol>
+              <li>Sur l'appareil, choisissez la connexion USB en mode vidéo (UVC/UAC, webcam), puis branchez-le à l'iPad.</li>
+              <li>Dans Control Z, carte « USB-C », choisissez « Vidéo HD (UVC/UAC) ».</li>
+              <li>Touchez « Direct », choisissez YouTube, Twitch ou Personnalisé et collez votre clé de diffusion (elle reste dans le trousseau de l'iPad).</li>
+              <li>Réglez la définition, le débit, la LUT, l'habillage et l'audio, puis touchez « Lancer le direct ».</li>
+            </ol>
+            Le direct est réservé à l'iPad, car seul l'iPad reconnaît les appareils en mode vidéo USB. Une copie de secours est enregistrée sur l'iPad (app Fichiers › Control Z › Directs).
+          </div>
+        </details>
+        <details>
+          <summary>Le direct SRT vers OBS a plusieurs secondes de retard</summary>
+          <div>Le retard vient le plus souvent de la « Source média » d'OBS. Décochez « Fichier local », mettez en entrée <code>srt://0.0.0.0:9000?mode=listener&amp;latency=200000</code> (latence en microsecondes), format d'entrée <code>mpegts</code>, mise en tampon réseau à 0 Mo, et décochez « Redémarrer la lecture quand la source devient active ». Dans l'app, choisissez « Personnalisé », saisissez <code>srt://adresse-du-Mac:9000</code> et réglez la « Latence SRT » (120 ms sur un même réseau, 300 à 800 ms en 4G/5G ou à distance).</div>
+        </details>
+        <details>
+          <summary>Où envoyer mes retours sur la bêta ?</summary>
+          <div>Uniquement sur <a href="https://github.com/julienL-IT/control-z/issues">GitHub</a>, onglet Issues : choisissez « Bug report » ou « Feature request » et indiquez le modèle du boîtier, sa version de firmware, le type de connexion et le numéro de build. Le bouton de retour de TestFlight (capture ou e-mail) n'est pas suivi.</div>
+        </details>
+        <details>
           <summary>Puis-je essayer l'app sans appareil ?</summary>
           <div>Oui : sur l'écran d'accueil, touchez « Mode démo (sans appareil) » pour découvrir l'interface avec un appareil simulé.</div>
         </details>
       </div>
       <div class="contact">
         <strong>Contacter le développeur</strong>
-        Ouvrez une demande sur <a href="https://github.com/julienL-IT/control-z/issues">GitHub</a>, ou depuis l'App Store : page de l'app › « Assistance de l'app ».
+        Ouvrez une demande sur <a href="https://github.com/julienL-IT/control-z/issues">GitHub</a> (pendant la bêta, c'est le seul canal suivi), ou, une fois l'app en vente, depuis l'App Store : page de l'app › « Assistance de l'app ».
       </div>
     </div>
   </section>
@@ -248,29 +271,35 @@
       <span class="eyebrow">Confidentialité</span>
       <h2 class="section-title">Politique de confidentialité</h2>
       <div class="doc">
-        <p class="updated">Dernière mise à jour : 14 novembre 2026</p>
+        <p class="updated">Dernière mise à jour : 5 décembre 2026</p>
         <div class="summary-box">
-          <strong>En bref :</strong> Control Z ne collecte aucune donnée personnelle. L'app communique uniquement avec votre appareil photo, en USB-C ou sur votre réseau local. Rien n'est envoyé au développeur ni à des tiers.
+          <strong>En bref :</strong> Control Z ne collecte aucune donnée personnelle. L'app communique avec votre appareil photo, en USB-C ou sur votre réseau local, et, seulement quand vous lancez un direct, avec le serveur de diffusion que vous avez choisi. Rien n'est envoyé au développeur.
         </div>
 
         <h3>Communications</h3>
-        <p>L'app échange uniquement avec l'appareil photo que vous connectez : par câble USB-C, ou en Wi-Fi sur votre réseau local (protocole PTP/IP). Elle ne se connecte à aucun serveur sur Internet.</p>
+        <p>L'app échange avec l'appareil photo que vous connectez : par câble USB-C, ou en Wi-Fi sur votre réseau local (protocole PTP/IP).</p>
+        <p><strong>Direct (iPad)</strong> : quand vous lancez un direct, l'image et le son de l'appareil sont envoyés, avec votre clé de diffusion, au seul serveur que vous avez choisi (YouTube, Twitch ou l'adresse que vous avez saisie), en RTMP, RTMPS (chiffré) ou SRT. Ce service traite alors votre flux selon ses propres conditions et sa propre politique de confidentialité. Le développeur ne reçoit rien. En dehors d'un direct, l'app ne se connecte à aucun serveur sur Internet.</p>
 
         <h3>Autorisations demandées</h3>
         <ul>
           <li><strong>Contrôle des appareils photo (USB)</strong> : nécessaire pour piloter l'appareil branché en USB-C.</li>
           <li><strong>Réseau local</strong> : nécessaire pour détecter et piloter l'appareil en Wi-Fi.</li>
+          <li><strong>Caméra et micro</strong> : nécessaires pour recevoir l'image et le son de l'appareil branché en mode vidéo USB (UVC/UAC), les afficher, les traiter et les diffuser. L'app n'utilise ni la caméra ni le micro de l'iPhone ou de l'iPad.</li>
+          <li><strong>Photos (ajout seulement)</strong> : pour enregistrer dans Photos les clips que vous exportez. L'app ne lit pas votre photothèque ; le logo du direct se choisit par le sélecteur de photos d'iOS, qui ne donne accès qu'à l'image choisie.</li>
         </ul>
 
         <h3>Données stockées sur votre iPhone ou iPad</h3>
         <ul>
           <li>Un identifiant d'appairage généré aléatoirement à l'installation, utilisé par l'appareil photo pour reconnaître votre iPhone ou iPad.</li>
           <li>La dernière adresse IP saisie manuellement, le cas échéant.</li>
+          <li>Les réglages du direct et de l'audio, et le logo choisi pour le direct.</li>
+          <li>Les clés de diffusion et le mot de passe du Wi-Fi de l'appareil, dans le trousseau iOS, sur cet appareil seulement.</li>
+          <li>Les copies de secours des directs, dans l'app Fichiers › Control Z › Directs, que vous pouvez supprimer à tout moment.</li>
         </ul>
         <p>Ces données restent sur votre appareil et sont supprimées avec l'app.</p>
 
         <h3>Images et fichiers</h3>
-        <p>Le retour image et les vignettes de la carte mémoire sont affichés en direct et ne sont ni enregistrés ni transmis ailleurs. Les fichiers restent sur la carte de votre appareil photo.</p>
+        <p>Le retour image et les vignettes de la carte mémoire sont affichés en direct et ne sont pas enregistrés. Les fichiers restent sur la carte de votre appareil photo, sauf les clips que vous exportez vous-même. Pendant un direct, l'image et le son ne partent que vers le serveur que vous avez choisi, et la copie de secours reste sur l'iPad. Le traitement audio (isolation de la voix) se fait entièrement sur l'appareil.</p>
 
         <h3>Ce que l'app ne fait pas</h3>
         <ul>
@@ -301,12 +330,16 @@
           <li><strong>Camera not found:</strong> allow Control Z in iOS Settings › Privacy &amp; Security › Local Network, and make sure both devices are on the same network.</li>
           <li><strong>Live view resolution:</strong> the camera control protocol provides live view up to 1024 × 768 pixels.</li>
           <li><strong>No camera?</strong> Tap “Mode démo” on the home screen to try the app with a simulated camera.</li>
+          <li><strong>Going live (iPad):</strong> set the camera's USB connection to video mode (UVC/UAC), choose “Vidéo HD (UVC/UAC)” in the USB-C card, tap “Direct”, pick YouTube, Twitch or a custom RTMP, RTMPS or SRT server, paste your stream key (kept in the iPad's Keychain) and start. Voice isolation and broadcast audio can be set in the same sheet. A backup recording is saved in the Files app › Control Z › Directs.</li>
+          <li><strong>SRT delay in OBS:</strong> in the Media Source, untick “Local file”, use <code>srt://0.0.0.0:9000?mode=listener&amp;latency=200000</code> (latency in microseconds), input format <code>mpegts</code>, network buffering 0 MB; in the app, set “Latence SRT” (120 ms on the same network, 300–800 ms over cellular).</li>
         </ul>
-        <p>Contact: open an issue on <a href="https://github.com/julienL-IT/control-z/issues">GitHub</a>, or use “App Support” on the App Store page.</p>
+        <p>Feedback and contact: open an issue on <a href="https://github.com/julienL-IT/control-z/issues">GitHub</a>. During the beta, GitHub is the only channel monitored: please don't use TestFlight's feedback button. Once the app is on sale, you can also use “App Support” on the App Store page.</p>
 
         <h3 id="privacy-en">Privacy policy</h3>
-        <p class="updated">Last updated: November 14, 2026</p>
-        <p>Control Z does not collect any personal data. The app only communicates with your camera, over USB-C or your local network, and never connects to Internet servers. It requests camera-control (USB) and Local Network permissions solely to control your camera. A random pairing identifier and the last manually entered IP address are stored on your device only and are deleted with the app. Live view images and card thumbnails are displayed in real time and are neither saved nor sent anywhere. No account, no ads, no analytics, no tracking, no data shared with third parties.</p>
+        <p class="updated">Last updated: December 5, 2026</p>
+        <p>Control Z does not collect any personal data. The app communicates with your camera, over USB-C or your local network. Only when you start a live stream (iPad) does it send the camera's picture and sound, with your stream key, to the single server you chose (YouTube, Twitch or the address you entered), over RTMP, RTMPS (encrypted) or SRT; that service then handles your stream under its own terms and privacy policy. Nothing is ever sent to the developer, and outside a live stream the app never connects to Internet servers.</p>
+        <p>Permissions: camera control (USB) and Local Network, to control your camera; camera and microphone, only to receive the picture and sound of the camera connected in USB video mode (UVC/UAC) — the iPhone or iPad's own camera and microphone are never used; Photos (add only), to save the clips you export. The live stream logo is picked with the iOS photo picker, which only shares the chosen image.</p>
+        <p>Stored on your device only, and deleted with the app: a random pairing identifier, the last manually entered IP address, live and audio settings, the live stream logo, stream keys and the camera's Wi-Fi password (in the iOS Keychain), and live stream backup recordings (Files app › Control Z › Directs). Live view images and card thumbnails are displayed in real time and are not saved; audio processing runs entirely on the device. No account, no ads, no analytics, no tracking, no data sold or shared with the developer or advertisers.</p>
       </div>
     </div>
   </section>

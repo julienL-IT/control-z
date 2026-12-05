@@ -63,6 +63,8 @@ body:
         - Assists, LUT, scopes / Assistants, LUT, scopes
         - Framing guides / Cadrage
         - Media, clip playback, export / Médias, lecture, export
+        - Live streaming (iPad) / Direct (iPad)
+        - Audio processing, voice isolation / Traitement audio, isolation de la voix
         - Other / Autre
     validations:
       required: true
